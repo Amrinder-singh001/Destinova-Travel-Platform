@@ -1,0 +1,549 @@
+
+<script>
+  const mapToken = "<%= process.env.MAP_BOX_TOKEN %>";
+  const listing = <%- JSON.stringify(listId) %>
+</script>
+
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  .listing-show {
+    background: #f8f7fa;
+    padding-bottom: 60px;
+    color: #222;
+  }
+
+  /* Hero Section */
+  .premium-hero {
+    position: relative;
+    width: 100%;
+    min-height: 470px;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.72),
+        rgba(0, 0, 0, 0.12) 75%
+      ),
+      url("<%= listId.image.url %>");
+    background-size: cover;
+    background-position: center;
+    border-radius: 0 0 28px 28px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    padding: 55px 7%;
+    color: white;
+    max-width: 750px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 750;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-location {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .hero-price {
+    display: inline-block;
+    background: white;
+    color: #222;
+    padding: 12px 23px;
+    border-radius: 50px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .hero-price span {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  /* Main Container */
+  .listing-container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 22px;
+  }
+
+  /* Common Cards */
+  .premium-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.035);
+  }
+
+  /* Owner and Description */
+  .owner-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+
+  .owner-info {
+    border-right: 1px solid #ddd;
+    padding-right: 30px;
+    min-width: 190px;
+  }
+
+  .owner-info h5,
+  .about-info h5 {
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .owner-info p,
+  .about-info p {
+    color: #717171;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .about-info {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  /* Buttons */
+  .premium-btn {
+    border-radius: 50px;
+    padding: 11px 23px;
+    font-weight: 600;
+    transition: 0.25s ease;
+  }
+
+  .premium-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-dark-premium {
+    background: #222;
+    color: white;
+    border: 1px solid #222;
+  }
+
+  .btn-dark-premium:hover {
+    background: #444;
+    color: white;
+  }
+
+  .btn-delete-premium {
+    background: white;
+    color: #e63946;
+    border: 1px solid #e63946;
+  }
+
+  .btn-delete-premium:hover {
+    background: #e63946;
+    color: white;
+  }
+
+  /* Section Headings */
+  .section-heading {
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+
+  /* Review and Map Layout */
+  .review-map-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+  }
+
+  .form-label {
+    font-weight: 600;
+  }
+
+  .review-textarea {
+    border: 1px solid #d6d6d6;
+    border-radius: 18px;
+    padding: 15px;
+    resize: vertical;
+  }
+
+  .review-textarea:focus {
+    border-color: #777;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Star Rating */
+  .star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    width: fit-content;
+  }
+
+  .star-rating input {
+    display: none;
+  }
+
+  .star-rating label {
+    color: #d1d5db;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-right: 5px;
+  }
+
+  .star-rating label:hover,
+  .star-rating label:hover ~ label,
+  .star-rating input:checked ~ label {
+    color: #ff9f0a;
+  }
+
+  /* Map */
+  .map-heading {
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 50px;
+    margin-bottom: 18px;
+  }
+
+  #map {
+    width: 100%;
+    height: 300px;
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  /* Guest Reviews */
+  .guest-review-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 15px;
+    transition: 0.25s ease;
+  }
+
+  .guest-review-card:hover {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+  }
+
+  .review-author {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .verified-text {
+    color: #717171;
+    font-size: 13px;
+  }
+
+  .review-rating {
+    color: #ff9f0a;
+    font-size: 21px;
+    letter-spacing: 2px;
+  }
+
+  .empty-star {
+    color: #d1d5db;
+  }
+
+  .review-comment {
+    color: #555;
+    margin-top: 8px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .premium-hero {
+      min-height: 400px;
+      background-position: center;
+    }
+
+    .hero-content {
+      padding: 35px 22px;
+    }
+
+    .listing-container {
+      padding: 0 14px;
+    }
+
+    .owner-card {
+      align-items: flex-start;
+    }
+
+    .owner-info {
+      border-right: none;
+      border-bottom: 1px solid #ddd;
+      padding: 0 0 15px;
+      width: 100%;
+    }
+
+    .review-map-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .premium-card {
+      padding: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-content h1 {
+      font-size: 32px;
+    }
+
+    .owner-card .d-flex {
+      flex-wrap: wrap;
+    }
+
+    .premium-btn {
+      padding: 10px 17px;
+    }
+  }
+</style>
+
+<div class="listing-show">
+
+  <!-- Premium Hero Section -->
+  <section class="premium-hero">
+    <div class="hero-content">
+
+      <h1><%= listId.title %></h1>
+
+      <div class="hero-location">
+        <i class="fa-solid fa-location-dot"></i>
+        <%= listId.location %>, <%= listId.country %>
+      </div>
+
+      <div class="hero-price">
+        &#x20B9;<%= listId.price.toLocaleString("en-in") %>
+        <span>/ night</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="listing-container">
+
+    <!-- Owner and Description -->
+    <div class="premium-card owner-card">
+
+      <div class="owner-info">
+        <h5>Listing Owner</h5>
+        <p>
+          <i class="fa-solid fa-user me-2"></i>
+          <%= listId.owner.username %>
+        </p>
+      </div>
+
+      <div class="about-info">
+        <h5>About this place</h5>
+        <p><%= listId.description %></p>
+      </div>
+
+      <div class="d-flex gap-3 flex-wrap">
+
+        <a
+          href="/listings/<%= listId._id %>/edit"
+          class="btn premium-btn btn-dark-premium"
+        >
+        <i class="fa-solid fa-user-pen me-2"></i>
+          Manage Listing
+        </a>
+
+        <form
+          method="POST"
+          action="/listings/<%= listId._id %>?_method=DELETE"
+          class="mb-0"
+        >
+          <button
+            type="submit"
+            class="btn premium-btn btn-delete-premium"
+          >
+          <i class="fa-solid fa-trash me-2"></i>
+            Remove Listing
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Review Form and Map -->
+    <div class="review-map-grid">
+
+      <% if (currUser) { %>
+
+        <div class="premium-card">
+
+          <h3 class="section-heading">Leave a review</h3>
+
+          <form
+            action="/listings/<%= listId._id %>/reviews"
+            method="POST"
+            novalidate
+            class="needs-validation"
+          >
+
+            <div class="mb-4">
+              <label class="form-label d-block">Rating</label>
+
+              <div class="star-rating">
+
+                <input type="radio" id="star5"
+                  name="rating" value="5" required>
+                <label for="star5">★</label>
+
+                <input type="radio" id="star4"
+                  name="rating" value="4">
+                <label for="star4">★</label>
+
+                <input type="radio" id="star3"
+                  name="rating" value="3">
+                <label for="star3">★</label>
+
+                <input type="radio" id="star2"
+                  name="rating" value="2">
+                <label for="star2">★</label>
+
+                <input type="radio" id="star1"
+                  name="rating" value="1">
+                <label for="star1">★</label>
+
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="comment" class="form-label">
+                Comments
+              </label>
+
+              <textarea
+                class="form-control review-textarea"
+                id="comment"
+                name="comment"
+                rows="4"
+                placeholder="Share your experience..."
+                required
+              ></textarea>
+
+              <div class="invalid-feedback">
+                Tell something about your experience.
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn premium-btn btn-dark-premium"
+            >
+              Submit Review
+            </button>
+
+          </form>
+        </div>
+
+      <% } %>
+
+      <!-- Map Section -->
+      <div class="premium-card">
+
+        <h3 class="map-heading">
+          <i class="fa-solid fa-location-dot text-danger me-2"></i>
+          Where You'll be
+        </h3>
+
+        <div id="map"></div>
+
+      </div>
+
+    </div>
+
+    <!-- Guest Reviews -->
+    <div class="premium-card">
+
+      <h3 class="section-heading mb-1">Guest Reviews</h3>
+
+      <p class="text-muted mb-4">
+        <%= listId.reviews.length %> Reviews
+      </p>
+
+      <% if (listId.reviews.length === 0) { %>
+
+        <p class="text-muted">
+          No reviews yet. Be the first to leave a review.
+        </p>
+
+      <% } else { %>
+
+        <div class="review-grid">
+
+          <% listId.reviews.forEach(review => { %>
+
+            <div class="guest-review-card">
+
+              <h6 class="review-author mb-1">
+                <%= review.author.username %>
+              </h6>
+
+              <div class="verified-text mb-2">
+                <i class="fa-solid fa-circle-check text-primary"></i>
+                Verified Review
+              </div>
+
+              <div class="review-rating mb-2">
+
+                <% for (let i = 1; i <= 5; i++) { %>
+
+                  <span class="<%= i <= review.rating ? 'filled-star' : 'empty-star' %>">
+                    <%= i <= review.rating ? '★' : '☆' %>
+                  </span>
+
+                <% } %>
+
+              </div>
+
+              <p class="review-comment mb-3">
+                <%= review.comment %>
+              </p>
+
+              <% if (currUser && review.author._id.equals(currUser._id)) { %>
+
+                <form
+                  action="/listings/<%= listId._id %>/reviews/<%= review._id %>?_method=DELETE"
+                  method="POST"
+                  class="mb-0"
+                >
+
+                  <button
+                    type="submit"
+                    class="btn btn-delete-premium btn-sm rounded-pill px-3"
+                  >
+                    Delete Review
+                  </button>
+
+                </form>
+
+              <% } %>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+
+      <% } %>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/map.js"></script>

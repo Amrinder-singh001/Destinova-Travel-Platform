@@ -1,0 +1,32 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables (secrets)
+.env
+.env.*
+!.env.example
+
+# System files
+**/.DS_Store
+    
+# Logs
+*.log
+
+# Debug files
+npm-debug.log*
+
+# Vs codespace
+MAJOR-PROJECT.code-workspacex
+
+# What ExpressRouter is ?
+ExpressRouter/
+
+# What ExpressSessions is ?
+ExpressSessions/
+
+
+# Other files
+show.html
+find.js
+hash.js

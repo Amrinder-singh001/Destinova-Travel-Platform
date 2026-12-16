@@ -1,0 +1,154 @@
+<!-- 
+<nav class="navbar navbar-expand-lg bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-solid fa-compass fa-buzz"></i>
+      <b style="font-size: 1rem;">WanderLust</b>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      Left Side
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      Right Side
+      <div class="navbar-nav ms-auto d-flex flex-row align-items-center gap-3 mt-2 mt-lg-0">
+          <a class="nav-link" href="/listings/new">
+             become a host
+          </a>
+
+        <% if(!currUser){ %>
+
+          <form action="/signup">
+            <button type="submit" class="btn rounded-pill px-4 fw-semibold signup-btn">
+              Sign up
+            </button>
+          </form>
+
+          <form action="/login">
+            <button type="submit" class="btn rounded-pill px-4 fw-semibold login-btn">
+              Log in
+            </button>
+          </form>
+
+        <% } else { %>
+
+          <form action="/logout">
+            <button type="submit" class="btn rounded-pill px-3 fw-semibold logout-btn">
+              <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
+              Log out
+            </button>
+          </form>
+
+        <% } %>
+
+      </div>
+
+    </div>
+  </div>
+</nav> -->
+
+<style>
+  .container-fluid input{
+    background-color: white;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-white border-bottom sticky-top py-2">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a style="display: flex; justify-content: center; align-items: center;" class="navbar-brand fw-bold fs-4" href="/listings">
+      <img style=
+      "width: 35px;
+      margin-right: 5px;
+      height: 35px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: inline;"
+      src="/images/dn.png" alt="">
+      DestiNova
+    </a>
+
+    <!-- Search -->
+    <form style="background-color: white;" action="/listings" method="GET"
+      class="d-flex align-items-center border rounded-pill shadow-sm px-3 py-2">
+
+      <input
+        type="text"
+        name="location"
+        class="form-control border-0 shadow-none"
+        placeholder="Anywhere"
+        value="<%= typeof location !== 'undefined' ? location : '' %>"
+      >
+
+      <div class="vr mx-2"></div>
+
+      <input
+        type="text"
+        name="date"
+        class="form-control border-0 shadow-none d-none d-lg-block"
+        placeholder="Anytime"
+        value="<%= typeof date !== 'undefined' ? date : '' %>"
+      >
+
+      <div class="vr mx-2 d-none d-lg-block"></div>
+
+      <input
+        type="number"
+        name="guests"
+        min="1"
+        class="form-control border-0 shadow-none d-none d-sm-block"
+        placeholder="Add guests"
+        value="<%= typeof guests !== 'undefined' ? guests : '' %>"
+      >
+
+      <button style="background-color: #102A43; border: none;" type="submit" class="btn btn-danger rounded-circle ms-2">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
+    <!-- User Menu -->
+    <div class="d-flex align-items-center gap-2">
+
+      <a href="/listings/new"
+        class="btn btn-light rounded-pill d-none d-md-block">
+        Become a host
+      </a>
+
+      <div class="dropdown">
+        <button class="btn btn-light rounded-circle"
+          type="button"
+          data-bs-toggle="dropdown">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+        <% if(!currUser) { %>
+          <li><a class="dropdown-item" href="/signup">Sign up</a></li>
+          <li><a class="dropdown-item" href="/login">Log in</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="/listings/new">Airbnb your home</a></li>
+          <% } else { %>
+          <li><a class="dropdown-item" href="/logout">Log out</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="/listings/new">Airbnb your home</a></li>  
+         <% } %>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</nav>
