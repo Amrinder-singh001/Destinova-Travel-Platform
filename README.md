@@ -1,11 +1,10 @@
-# MAJOR-PROJECT
 # 🌍 DestiNova – Travel Listing & Review Platform
 
-DestiNova is a full-stack travel listing web application that allows users to explore different travel destinations, create their own property listings, share experiences, and write reviews.
+DestiNova is a full-stack travel listing web application that allows users to explore travel destinations, create property listings, share experiences, and write reviews.
 
-The platform provides an interactive environment where users can discover places, view listing details, upload images, and manage their own listings. It is developed using Node.js, Express.js, MongoDB, EJS, and Bootstrap, following the MVC (Model-View-Controller) architectural pattern.
+The platform provides an interactive environment where users can discover places, view listing details, upload images, and manage their own listings. It is developed using Node.js, Express.js, MongoDB, EJS, and Bootstrap 5, following the MVC (Model-View-Controller) architectural pattern.
 
-The main objective of DestiNova is to provide a simple and user-friendly platform for discovering and sharing travel destinations.
+The main objective of DestiNova is to provide a simple and user-friendly platform for discovering, listing, and sharing travel destinations.
 
 ---
 
@@ -24,7 +23,7 @@ The main objective of DestiNova is to provide a simple and user-friendly platfor
 Users can manage travel listings through complete CRUD functionality.
 
 - **Create:** Add new travel listings with titles, descriptions, prices, locations, countries, and images.
-- **Read:** Explore all available listings and view individual listing details.
+- **Read:** Explore available listings and view individual listing details.
 - **Update:** Edit existing listings and update their information.
 - **Delete:** Remove listings when they are no longer required.
 
@@ -101,16 +100,12 @@ DestiNova follows the MVC (Model-View-Controller) architecture.
 ## 📂 Project Structure
 
 ```text
-MAJOR-PROJECT/
+DestiNova/
 │
 ├── controller/
 │   ├── listing.js
 │   ├── review.js
 │   └── user.js
-│
-├── ExpressRouter/
-│
-├── ExpressSessions/
 │
 ├── init/
 │   ├── data.js
@@ -126,7 +121,6 @@ MAJOR-PROJECT/
 │   ├── js/
 │   │   ├── map.js
 │   │   └── script.js
-│   ├── new.css
 │   └── style.css
 │
 ├── routes/
@@ -164,8 +158,6 @@ MAJOR-PROJECT/
 ├── .gitignore
 ├── app.js
 ├── cloudConfig.js
-├── find.js
-├── hash.js
 ├── middleware.js
 ├── package.json
 ├── package-lock.json
@@ -194,25 +186,25 @@ These operations are implemented through Express routes, controllers, and Mongoo
 
 Follow these steps to run DestiNova locally.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Amrinder-singh001/Destinova-Travel-Platform.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
-cd MAJOR-PROJECT
+cd Destinova-Travel-Platform
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
 Create a `.env` file in the root directory.
 
@@ -227,9 +219,9 @@ CLOUD_API_SECRET=your_cloudinary_api_secret
 MAP_TOKEN=your_mapbox_access_token
 ```
 
-Use the exact variable names expected by your application. Never upload your actual `.env` file to GitHub.
+Replace the placeholder values with your actual credentials. Never upload your `.env` file or expose sensitive credentials on GitHub.
 
-### 5. Start the application
+### 5. Start the Application
 
 ```bash
 node app.js
@@ -294,4 +286,4 @@ http://localhost:8080/listings
 
 DestiNova demonstrates the practical implementation of full-stack web development concepts, including database management, authentication, authorization, CRUD operations, image uploads, geolocation, and responsive UI development.
 
-The project helped develop practical experience in building a dynamic web application using modern JavaScript technologies and integrating external services.
+The project provides practical experience in building a dynamic web application using modern JavaScript technologies and integrating external services.
