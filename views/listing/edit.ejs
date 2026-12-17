@@ -1,141 +1,163 @@
-
 <% layout("/layouts/boilerplate") %>
+<style>
+/* Existing Listing Image Preview */
+.old-listing-image {
+    width: 100%;
+    max-width: 280px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
 
-<div class="row justify-content-center">
-  <div class="form-container" style="width: 600px;">
-    <div class="header">
-        <h2>Refine Your Listing</h2>
-        <p class="text-muted">
-        Update your property details, refresh your photos, and keep your listing up to date.
-        </p>
+/* Mobile */
+@media (max-width: 576px) {
+    .old-listing-image {
+        max-width: 100%;
+        height: 190px;
+    }
+}
+
+</style>
+<div class="container listing-form-section">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+            <div class="form-container">
+
+                <div class="header">
+                    <h2>Refine Your Listing</h2>
+                    <p class="text-muted">
+                        Update your property details, refresh your photos,
+                        and keep your listing up to date.
+                    </p>
+                </div>
+
+                <form method="POST"
+                    action="/listings/<%= listId._id %>?_method=PUT"
+                    novalidate
+                    class="needs-validation"
+                    enctype="multipart/form-data">
+
+                    <!-- Listing Title -->
+                    <div class="form-group mb-3">
+                        <label for="title">Title</label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="e.g. Cozy Beachfront Villa"
+                            value="<%= listId.title %>"
+                            required>
+
+                        <div class="valid-feedback">Title looks good!</div>
+                        <div class="invalid-feedback">Title is required.</div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group mb-3">
+                        <label for="description">Description</label>
+                        <textarea
+                            class="form-control"
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe the place, amenities, and surroundings..."
+                            required><%= listId.description %></textarea>
+
+                        <div class="valid-feedback">Description looks good!</div>
+                        <div class="invalid-feedback">Enter a short description.</div>
+                    </div>
+
+                    <!-- Old Image Preview -->
+                    <div class="form-group mb-3">
+                        <label class="mb-2">Current Listing Image</label>
+
+                        <div>
+                            <img
+                                src="<%= listId.image.url %>"
+                                alt="<%= listId.title %>"
+                                class="img-fluid rounded old-listing-image">
+                        </div>
+                    </div>
+
+                    <!-- New Image Upload -->
+                    <div class="form-group mb-3">
+                        <label for="image">Upload New Image</label>
+                        <input
+                            class="form-control"
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept="image/*">
+
+                        <div class="valid-feedback">New image uploaded!</div>
+                    </div>
+
+                    <!-- Price & Country -->
+                    <div class="row g-3">
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="price">Price (per night)</label>
+                                <input
+                                    class="form-control"
+                                    id="price"
+                                    name="price"
+                                    placeholder="e.g. 1200"
+                                    type="number"
+                                    min="0"
+                                    value="<%= listId.price %>"
+                                    required>
+
+                                <div class="valid-feedback">Price updated!</div>
+                                <div class="invalid-feedback">Price is required.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    id="country"
+                                    name="country"
+                                    placeholder="e.g. India"
+                                    value="<%= listId.country %>"
+                                    required>
+
+                                <div class="valid-feedback">Country updated!</div>
+                                <div class="invalid-feedback">Country is required.</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group mt-3 mb-4">
+                        <label for="location">Location / City</label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="e.g. Goa, Calangute"
+                            value="<%= listId.location %>"
+                            required>
+
+                        <div class="valid-feedback">Location updated!</div>
+                        <div class="invalid-feedback">Enter a valid location.</div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn w-100">
+                        Save Changes
+                    </button>
+
+                </form>
+            </div>
+        </div>
     </div>
-
-    <form method="POST"
-          action="/listings/<%= listId._id %>?_method=PUT"
-          novalidate
-          class="needs-validation"
-          enctype="multipart/form-data">
-
-        <!-- Listing Title -->
-        <div class="form-group">
-            <label for="title">Title</label>
-            <input
-                class="form-control"
-                type="text"
-                id="title"
-                name="title"
-                placeholder="e.g. Cozy Beachfront Villa"
-                value="<%= listId.title %>"
-                required>
-
-            <div class="valid-feedback">Title looks good..</div>
-            <div class="invalid-feedback">Title is required..</div>
-        </div>
-
-        <!-- Listing Description -->
-        <div class="form-group">
-            <label for="description">Description</label>
-            <textarea
-                class="form-control"
-                id="description"
-                name="description"
-                rows="4"
-                placeholder="Describe the place, amenities, and surroundings..."
-                required><%= listId.description %></textarea>
-
-            <div class="valid-feedback">Description looks good..</div>
-            <div class="invalid-feedback">Enter short description..</div>
-        </div>
-
-        <!-- Old Image Preview -->
-        <div class="form-group">
-            <label>Old Image Preview</label>
-            <br>
-            <img
-                src="<%= listId.image.url %>"
-                alt="<%= listId.title %>"
-                class="img-fluid rounded"
-                style="width: 100%; max-width: 260px; height: 170px; object-fit: cover;">
-        </div>
-
-        <!-- New Image Upload -->
-        <div class="form-group">
-            <label for="image">Upload New Image</label>
-            <input
-                class="form-control"
-                type="file"
-                id="image"
-                name="image"
-                accept="image/*">
-            <div class="valid-feedback">New image uploaded..</div>
-        </div>
-
-        <!-- Price & Country (Ek Hi Line Mein) -->
-        <div class="row">
-
-            <!-- Price -->
-            <div class="col-4">
-                <div class="form-group">
-                    <label for="price">Your's price (per night)</label>
-                    <input
-                        class="form-control"
-                        id="price"
-                        name="price"
-                        placeholder="e.g. 1200"
-                        type="number"
-                        min="0"
-                        value="<%= listId.price %>"
-                        required>
-
-                    <div class="valid-feedback">Price updated..</div>
-                    <div class="invalid-feedback">Price is compulsory..</div>
-                </div>
-            </div>
-
-            <!-- Country -->
-            <div class="col-8">
-                <div class="mb-3 form-group">
-                    <label for="country">Country</label>
-                    <input
-                        class="form-control"
-                        type="text"
-                        id="country"
-                        name="country"
-                        placeholder="e.g. India"
-                        value="<%= listId.country %>"
-                        required>
-
-                    <div class="valid-feedback">Country updated..</div>
-                    <div class="invalid-feedback">Country is required..</div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Location -->
-        <div class="form-group">
-            <label for="location">Location / City</label>
-            <input
-                class="form-control"
-                type="text"
-                id="location"
-                name="location"
-                placeholder="e.g. Goa, Calangute"
-                value="<%= listId.location %>"
-                required>
-
-            <div class="valid-feedback">Location updated..</div>
-            <div class="invalid-feedback">Enter valid location..</div>
-        </div>
-
-        <br>
-
-        <!-- Submit Button -->
-        <button type="submit" class="submit-btn">Save Changes</button>
-
-        <br>
-
-    </form>
-
-</div>
 </div>
