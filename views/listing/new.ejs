@@ -1,70 +1,222 @@
 <% layout("/layouts/boilerplate") %>
-<div class="row justify-content-center">
-<div class="form-container" style="width: 600px;">
-    <div class="header">
-       <h2>Create Your Listing</h2>
-       <p class="text-muted">
-        Share your place with travelers and make their next trip memorable.
-       </p>
+<style>
+    
+/* Listing Form Section */
+.listing-form-section {
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+
+/* Form Container */
+.form-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 35px;
+    background: #fff;
+    border-radius: 16px;
+}
+
+/* Header */
+.form-container .header {
+    margin-bottom: 28px;
+}
+
+.form-container .header h2 {
+    font-size: 28px;
+    font-weight: 650;
+}
+
+.form-container .header p {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* Labels */
+.form-container label {
+    display: block;
+    font-weight: 550;
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+.form-container .form-control {
+    width: 100%;
+    min-height: 45px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.form-container textarea.form-control {
+    min-height: 110px;
+}
+
+/* Submit Button */
+.submit-btn {
+    min-height: 48px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .listing-form-section {
+        padding: 30px 12px;
+    }
+
+    .form-container {
+        padding: 28px;
+    }
+
+    .form-container .header h2 {
+        font-size: 25px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .listing-form-section {
+        padding: 20px 8px;
+    }
+
+    .form-container {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .form-container .header {
+        margin-bottom: 22px;
+    }
+
+    .form-container .header h2 {
+        font-size: 22px;
+    }
+
+    .form-container .header p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .form-container .form-control {
+        font-size: 14px;
+        min-height: 43px;
+    }
+
+    .form-container textarea.form-control {
+        min-height: 100px;
+    }
+
+    .submit-btn {
+        min-height: 46px;
+        font-size: 15px;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 360px) {
+    .form-container {
+        padding: 16px 12px;
+    }
+
+    .form-container .header h2 {
+        font-size: 20px;
+    }
+}
+
+</style>
+
+<div class="container listing-form-section">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+            <div class="form-container">
+
+                <div class="header">
+                    <h2>Create Your Listing</h2>
+                    <p class="text-muted">
+                        Share your place with travelers and make their next trip memorable.
+                    </p>
+                </div>
+
+                <form method="POST" action="/listings"
+                    novalidate class="needs-validation"
+                    enctype="multipart/form-data">
+
+                    <!-- Listing Title -->
+                    <div class="form-group mb-3">
+                        <label for="title">Title</label>
+                        <input class="form-control" type="text"
+                            id="title" name="title"
+                            placeholder="e.g. Cozy Beachfront Villa" required>
+                        <div class="valid-feedback">Title looks good!</div>
+                        <div class="invalid-feedback">Title is required.</div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group mb-3">
+                        <label for="description">Description</label>
+                        <textarea class="form-control" id="description"
+                            name="description" rows="4"
+                            placeholder="Describe the place, amenities, and surroundings..."
+                            required></textarea>
+                        <div class="valid-feedback">Description looks good!</div>
+                        <div class="invalid-feedback">Enter a short description.</div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="form-group mb-3">
+                        <label for="image">Image Upload</label>
+                        <input class="form-control" type="file"
+                            id="image" name="image">
+                        <div class="valid-feedback">Image uploaded!</div>
+                        <div class="invalid-feedback">Upload your image.</div>
+                    </div>
+
+                    <!-- Price & Country -->
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="price">Price (per night)</label>
+                                <input class="form-control" id="price"
+                                    name="price" placeholder="e.g. 1200"
+                                    type="number" min="1" required>
+                                <div class="valid-feedback">Price added!</div>
+                                <div class="invalid-feedback">Price is required.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <input class="form-control" type="text"
+                                    id="country" name="country"
+                                    placeholder="e.g. India" required>
+                                <div class="valid-feedback">Country added!</div>
+                                <div class="invalid-feedback">Country is required.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group mt-3 mb-4">
+                        <label for="location">Location / City</label>
+                        <input class="form-control" type="text"
+                            id="location" name="location"
+                            placeholder="e.g. Goa, Calangute" required>
+                        <div class="valid-feedback">Location added!</div>
+                        <div class="invalid-feedback">Enter a valid location.</div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn w-100">
+                        Publish Your Stay
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
     </div>
-    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
-        
-        <!-- Listing Title -->
-        <div class="form-group">
-            <label for="title">Title</label>
-            <input class="form-control" type="text" id="title" name="title" placeholder="e.g. Cozy Beachfront Villa" required>
-            <div class="valid-feedback">Title looks good..</div>
-            <div class="invalid-feedback">
-                Title is required..
-            </div>
-        </div>
-
-        <!-- Listing Description -->
-        <div class="form-group">
-            <label for="description">Description</label>
-            <textarea class="form-control" id="description" name="description" rows="4" placeholder="Describe the place, amenities, and surroundings..." required></textarea>
-            <div class="valid-feedback">Description looks astuethics..</div>
-            <div class="invalid-feedback">Enter short description..</div>
-        </div>
- 
-         <!-- Image Upload -->
-         <div class="form-group">
-            <label for="image">Image Upload</label>
-            <input class="form-control" type="file" id="image" name="image">
-            <div class="valid-feedback">Image uploaded..</div>
-            <div class="invalid-feedback">Uplaod Your Image..</div>
-        </div>
-
-        <!-- Price & Country (Ek Hi Line Mein) -->
-        <div class="row">
-            <div class="form-group">
-                <label for="price">Your's price (per night)</label>
-                <input class="form-control" id="price" name="price" placeholder="e.g. 1200" type="number" required>
-                <div class="valid-feedback">Price added..</div>
-                <div class="invalid-feedback">price is compulsory..</div>
-            </div>
-
-            <div class="mb-3 form-group">
-                <label for="country">Country</label>
-                <input class="form-control" type="text" id="country" name="country" placeholder="e.g. India" required>
-                <div class="valid-feedback">Proud of our country..</div>
-                <div class="invalid-feedback">Country is required..</div>
-            </div>
-        </div>
-
-        <!-- Location -->
-        <div class="form-group">
-            <label for="location">Location / City</label>
-            <input class="form-control" type="text" id="location" name="location" placeholder="e.g. Goa, Calangute" required>
-            <div class="valid-feedback">Location added..</div>
-            <div class="invalid-feedback">Enter valid location..</div>
-        </div>
-
-        <br>
-        <!-- Submit Button -->
-        <button type="submit" class="submit-btn">Publish Your Stay</button>
-
-        <br>
-    </form>
- </div>
 </div>
