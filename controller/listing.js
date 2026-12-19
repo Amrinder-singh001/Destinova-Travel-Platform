@@ -3,7 +3,7 @@ const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken = process.env.MAP_BOX_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
 
-// 1 index route to show all lists.(Home route)
+// 1 index route to show all lists.(Home page).
 module.exports.index = async (req, res) => {
     let allLists = await Listing.find({});
     res.render("listing/index.ejs", {allLists});
