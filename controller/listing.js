@@ -9,7 +9,7 @@ module.exports.index = async (req, res) => {
     res.render("listing/index.ejs", {allLists});
 }
 
-// 2 route for accepting the post request before adding new list.
+// 2 route for accepting the post request before adding a new list.
 module.exports.showList = async (req, res) => {
     let { id } = req.params;
     let listId = await Listing.findById(id).populate({path : "reviews", 
