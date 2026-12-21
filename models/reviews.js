@@ -10,7 +10,7 @@ const reviewSchema = new Schema({
     
     comment : String,
 
-    created_at : {
+    created_at : { 
         type : Date,
         default : Date.now
     },
